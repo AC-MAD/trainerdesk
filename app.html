@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrainerDesk – App</title>
+<meta name="description" content="TrainerDesk: Trainingseinheiten, Anwesenheit, Stunden und monatliche Übungsleiter-Abrechnung im Browser.">
+<link rel="stylesheet" href="assets/base.css">
+<style>:root{--accent:#1d4ed8;--accent-soft:#e8eefc}.ampel{height:12px;border-radius:999px;background:var(--line);overflow:hidden}.ampel>span{display:block;height:100%;background:var(--ok)}.ampel.warn>span{background:#d97706}.ampel.over>span{background:var(--danger)}</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">TD</span>TrainerDesk</a>
+  <nav class="main" aria-label="Hauptnavigation"><ul>
+    <li><a href="index.html">Start</a></li>
+    <li><a href="app.html" aria-current="page">App</a></li>
+    <li><a href="checkout.html">Tarife</a></li>
+  </ul></nav>
+  <span class="plan-pill" id="plan-pill">Plan: Free</span>
+</div></header>
+
+<main id="main" class="app-main"><div class="wrap">
+  <h1 class="sr-only">TrainerDesk App</h1>
+  <div class="tabs no-print" role="tablist" aria-label="Bereiche">
+    <button role="tab" id="tab-sessions" aria-controls="view-sessions" aria-selected="true">Einheiten</button>
+    <button role="tab" id="tab-groups" aria-controls="view-groups" aria-selected="false" tabindex="-1">Gruppen</button>
+    <button role="tab" id="tab-report" aria-controls="view-report" aria-selected="false" tabindex="-1">Abrechnung</button>
+    <button role="tab" id="tab-settings" aria-controls="view-settings" aria-selected="false" tabindex="-1">Einstellungen</button>
+  </div>
+
+  <!-- Einheiten -->
+  <section id="view-sessions" role="tabpanel" aria-labelledby="tab-sessions">
+    <div class="app-grid">
+      <form class="panel" id="session-form" novalidate>
+        <h2 id="session-form-title">Neue Einheit</h2>
+        <input type="hidden" id="s-id">
+        <div class="field"><label for="s-group">Gruppe</label><select id="s-group"></select></div>
+        <div class="row">
+          <div class="field"><label for="s-date">Datum</label><input id="s-date" type="date"></div>
+          <div class="field"><label for="s-start">Beginn</label><input id="s-start" type="time" value="17:00"></div>
+          <div class="field"><label for="s-end">Ende</label><input id="s-end" type="time" value="18:30"></div>
+        </div>
+        <div class="field"><label for="s-topic">Inhalt / Thema (optional)</label><input id="s-topic" maxlength="100" placeholder="z. B. Passspiel, Ausdauer"></div>
+        <fieldset style="border:0;padding:0;margin:0 0 .8rem">
+          <legend style="font-weight:600;font-size:.92rem;margin-bottom:.3rem">Anwesenheit</legend>
+          <div id="s-attendance"></div>
+        </fieldset>
+        <p id="s-error" class="neg" role="alert" style="min-height:1.2em;margin:.2rem 0"></p>
+        <button class="btn" type="submit">Einheit speichern</button>
+        <button class="btn ghost" type="button" id="s-cancel" hidden>Abbrechen</button>
+      </form>
+      <section class="panel" aria-labelledby="h-recent">
+        <h2 id="h-recent">Letzte Einheiten</h2>
+        <div id="session-list" class="table-scroll"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- Gruppen -->
+  <section id="view-groups" role="tabpanel" aria-labelledby="tab-groups" hidden>
+    <form class="panel" id="group-form" novalidate>
+      <h2>Gruppe anlegen</h2>
+      <div class="row" style="align-items:end">
+        <div class="field"><label for="g-name">Name der Gruppe</label><input id="g-name" maxlength="50" placeholder="z. B. U12 Fußball"></div>
+        <div class="field"><label for="g-rate">Stundensatz (€)</label><input id="g-rate" inputmode="decimal" placeholder="15,00"></div>
+        <div class="field" style="flex:0 0 auto"><button class="btn" type="submit">Anlegen</button></div>
+      </div>
+      <p id="g-error" class="neg" role="alert" style="min-height:1.2em;margin:0"></p>
+    </form>
+    <div id="group-list"></div>
+  </section>
+
+  <!-- Abrechnung -->
+  <section id="view-report" role="tabpanel" aria-labelledby="tab-report" hidden>
+    <div class="panel">
+      <div class="row no-print" style="align-items:end">
+        <div class="field" style="flex:0 1 220px"><label for="r-month">Monat</label><input id="r-month" type="month"></div>
+        <div class="field" style="flex:1 1 auto;display:flex;gap:.5rem;flex-wrap:wrap">
+          <button class="btn secondary" type="button" id="r-csv">CSV exportieren</button>
+          <button class="btn secondary" type="button" id="r-print">Drucken / PDF</button>
+        </div>
+      </div>
+      <div id="report"></div>
+    </div>
+  </section>
+
+  <!-- Einstellungen -->
+  <section id="view-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+    <form class="panel" id="settings-form">
+      <h2>Einstellungen</h2>
+      <div class="row">
+        <div class="field"><label for="set-name">Dein Name (für die Abrechnung)</label><input id="set-name" maxlength="60" autocomplete="name"></div>
+        <div class="field"><label for="set-club">Verein</label><input id="set-club" maxlength="80"></div>
+      </div>
+      <div class="field" style="max-width:300px"><label for="set-limit">Jahresfreibetrag (€) für die Ampel</label><input id="set-limit" inputmode="decimal"></div>
+      <p class="muted" style="font-size:.88rem">Hinweis: Der Wert dient nur deiner Übersicht. Prüfe den aktuell gültigen Betrag für die Übungsleiterpauschale (§ 3 Nr. 26 EStG) selbst. Keine Steuer- oder Rechtsberatung.</p>
+      <div class="row">
+        <button class="btn" type="submit">Speichern</button>
+        <button class="btn secondary" type="button" id="btn-demo">Beispieldaten laden</button>
+        <button class="btn secondary" type="button" id="btn-export">Backup (JSON)</button>
+        <label class="btn secondary" for="import-json" style="margin:0">Backup laden<input id="import-json" type="file" accept=".json,application/json" class="sr-only"></label>
+        <button class="btn danger" type="button" id="btn-reset">Alles löschen</button>
+      </div>
+    </form>
+  </section>
+  <p class="muted no-print" style="font-size:.9rem">Alle Daten bleiben lokal in deinem Browser (localStorage).</p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <span>© 2026 TrainerDesk · Alle Rechte vorbehalten</span>
+  <span><a href="index.html#faq">FAQ</a> · Impressum: [PLATZHALTER]</span>
+</div></footer>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
