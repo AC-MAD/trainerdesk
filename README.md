@@ -6,12 +6,12 @@ TrainerDesk: Trainingseinheiten, Anwesenheit und Stunden erfassen und die monatl
 
 ## Funktionen
 
-- **Einheiten in Sekunden** – Datum, Uhrzeit, Gruppe und Thema – die Dauer wird automatisch berechnet.
+- **Einheiten schnell erfassen** – Datum, Uhrzeit, Gruppe und Thema – die Dauer wird automatisch berechnet.
 - **Anwesenheitsliste** – Teilnehmende per Klick abhaken, „Alle anwesend“ inklusive. Quoten pro Person und Gruppe.
 - **Gruppen & Stundensätze** – Beliebig viele Gruppen mit eigenem Stundensatz, z. B. für Jugend- und Erwachsenentraining.
 - **Monatsabrechnung** – Stunden und Vergütung pro Monat und Gruppe, mit Unterschriftszeile – als CSV oder Druck/PDF.
 - **Freibetrag-Ampel** – Behalte deine Jahresvergütung gegenüber einem selbst eingetragenen Freibetrag im Blick.
-- **Lokal & DSGVO-freundlich** – Teilnehmerdaten verlassen dein Gerät nicht. Kein Server, kein Konto, kein Tracking.
+- **Lokal & datensparsam** – Teilnehmerdaten werden nur im Browser gespeichert. Kein Konto, kein eigenes Backend, kein Tracking durch TrainerDesk.
 
 ## Preise
 
@@ -64,7 +64,9 @@ node tests/logic.test.js
 
 ## Rechtliches
 
-- Impressum: [PLATZHALTER]
+- Impressum: [impressum.html](impressum.html) (Platzhalter, vor Veröffentlichung ausfüllen)
+- Datenschutz: [datenschutz.html](datenschutz.html) (Platzhalter-Entwurf)
+- Alle Seiten tragen `noindex,nofollow`, solange der Prototyp nicht freigegeben ist.
 - Alle Beispieldaten sind fiktiv. Es gibt keine echten Kund:innen, Bewertungen oder Ergebnisse.
 
 ## Lizenz
